@@ -9,6 +9,8 @@ Expanded TORAX is a whole-device tokamak simulator for testing real-time plasma 
 - One set of named commands for scripts, a local server, a browser front end and Python
 - Every model tagged by its level (TORAX's own, a published reduced equation, a published multi-machine law, or a prescribed what-if), with no law fitted to MAST in the general code
 
+Expanded TORAX led to research on TEMPO, a control chip whose forecasting and decision networks are etched into fixed logic. The preliminary paper is in this repository: [Need for Speed: TEMPO, an etched forecasting and decision chip for real-time tokamak control](paper/TEMPO_preliminary_paper.pdf) (PDF, 3 pages). It tests the networks in replays of MAST discharges with modeled ECCD, and in MAST and ITER plasmas simulated with Expanded TORAX. The chip has not been built.
+
 Expanded TORAX, at release 1.2, has the following physics and harness feature set (modules in `core/`):
 
 - Core transport from TORAX: heat, particles and current on the plasma's flux surfaces, a 1.5D model with the shape given
@@ -240,7 +242,7 @@ This reads the networks' Julia files without Julia and writes them to `runs/twin
 
 #### Not included
 
-The etched chip (decision model `etched`, through `XTORAX_CHIP_SERVER`), the 2D island solver and its surrogate (scenario key `plant2d`, with `solver/` and `models/` in the workspace) and the hardware flow that trains the forecaster's quantized form (`chip_forecaster.py`, `XTORAX_CHIP_PROJECT`) belong to a separate, unpublished project. The code that calls them stays, so their interfaces are documented; without them, those options stop with a message saying so.
+The etched chip (decision model `etched`, through `XTORAX_CHIP_SERVER`), the 2D island solver and its surrogate (scenario key `plant2d`, with `solver/` and `models/` in the workspace) and the hardware flow that trains the forecaster's quantized form (`chip_forecaster.py`, `XTORAX_CHIP_PROJECT`) belong to TEMPO, a separate project whose [preliminary paper](paper/TEMPO_preliminary_paper.pdf) is here and whose code is not published. The code that calls them stays, so their interfaces are documented; without them, those options stop with a message saying so.
 
 ## Scenarios
 
@@ -384,6 +386,7 @@ ITER, SPARC and MAST-U run from machine files with no shots to check them: shape
 | `examples/` | the quick start's script and session, a decision model of your own and its session, an ITER agent session, a MAST session and script |
 | `data/` | EPED-NN's weights and their check outputs (`epednn/`), and the reactor check's reference trace |
 | `env/` | the package lists of the four tested environments, as frozen on 9 November 2026 |
+| `paper/` | the preliminary paper on TEMPO, the control chip this simulator was built to test |
 | `AGENTS.md` | the operating manual for an AI agent driving the harness |
 | `VALIDATION.md` | the measured record behind [How far to trust it](#how-far-to-trust-it) |
 | `CHANGELOG.md` | the release notes |
@@ -400,7 +403,7 @@ Results, MAST data and outside tools live in the workspace ([Set environment var
 | decision models | `controllers.py`, `forecaster.py`, `chip_forecaster.py` (the forecaster's quantized form), `island2d.py`, `loop2d.py`, `adversary.py` |
 | checks | `check_reactor.py`, `check_plant.py`, `check_pellet.py`, `check_edge.py`, `check_coupled.py`, `check_branches.py`, `check_quench.py` |
 
-Each module's header gives its physics, sources and checks. Headers and comments cite tests by code (H34 to H91) and files under `docs/`, which belong to the project's development log; the log is not published, and the numbers those tests produced are the ones in this README and VALIDATION.md. "The chip project" in comments is the separate, unpublished project this simulator was built to test.
+Each module's header gives its physics, sources and checks. Headers and comments cite tests by code (H34 to H91) and files under `docs/`, which belong to the project's development log; the log is not published, and the numbers those tests produced are the ones in this README and VALIDATION.md. "The chip project" in comments is TEMPO, the separate project this simulator was built to test: its [preliminary paper](paper/TEMPO_preliminary_paper.pdf) is here, its code is not published.
 
 ## Terms
 
@@ -456,4 +459,4 @@ To refer to Expanded TORAX itself, cite this repository's URL and the release us
 
 ## License
 
-Apache License 2.0 ([LICENSE](LICENSE)). Third-party work and its licenses are listed in [NOTICE](NOTICE): TORAX (Apache 2.0) is installed as a dependency, EPED-NN's weights come from EPEDNN.jl (Apache 2.0), and FreeGSNKE, KN1DPy, DREAM and TurbulentTransport.jl are optional and not shipped.
+Apache License 2.0 ([LICENSE](LICENSE)), except the paper in `paper/`, whose author keeps the copyright. Third-party work and its licenses are listed in [NOTICE](NOTICE): TORAX (Apache 2.0) is installed as a dependency, EPED-NN's weights come from EPEDNN.jl (Apache 2.0), and FreeGSNKE, KN1DPy, DREAM and TurbulentTransport.jl are optional and not shipped.
